@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practice Test — The Changing Earth & Human Activities</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Source+Serif+4:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1c1008;
+  --brown: #4a2c0a;
+  --terracotta: #b5471b;
+  --amber: #d4852a;
+  --gold: #e8b84b;
+  --parchment: #faf4e8;
+  --paper: #fffdf7;
+  --line: rgba(74,44,10,0.12);
+  --correct: #1a6b3a;
+  --correct-bg: #eaf6ef;
+  --wrong: #b51b1b;
+  --wrong-bg: #faeaea;
+  --unanswered: #8b5e14;
+  --unanswered-bg: #fff7e6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Source Serif 4', serif; background: var(--parchment); color: var(--ink); line-height: 1.6; }
+
+/* COVER */
+#cover {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 24px; background: var(--brown); position: relative; overflow: hidden;
+}
+#cover::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(232,184,75,0.06) 39px, rgba(232,184,75,0.06) 40px),
+              repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(232,184,75,0.04) 39px, rgba(232,184,75,0.04) 40px);
+}
+#cover::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, var(--terracotta), var(--gold), var(--terracotta));
+}
+.cover-card {
+  background: var(--paper); border-radius: 4px; max-width: 560px; width: 100%;
+  padding: 52px 48px; box-shadow: 0 40px 100px rgba(0,0,0,0.4), 0 0 0 1px rgba(232,184,75,0.2);
+  position: relative; z-index: 1;
+}
+.cover-card::before {
+  content: ''; position: absolute; top: 12px; left: 12px; right: -12px; bottom: -12px;
+  background: rgba(0,0,0,0.15); border-radius: 4px; z-index: -1;
+}
+.cover-stamp {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 2px solid var(--terracotta); padding: 5px 14px; border-radius: 2px;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--terracotta); margin-bottom: 28px;
+}
+.cover-card h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem,5vw,2.4rem); color: var(--brown); line-height: 1.2; margin-bottom: 6px; }
+.cover-card h1 em { color: var(--terracotta); font-style: italic; }
+.cover-meta { font-size: 0.82rem; color: #8b6e4a; margin-bottom: 36px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.5px; }
+.cover-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--amber), transparent); margin-bottom: 32px; }
+.field { margin-bottom: 20px; }
+.field label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--brown); margin-bottom: 8px; font-weight: 600; }
+.field input { width: 100%; padding: 13px 16px; border: 1px solid rgba(74,44,10,0.25); border-bottom: 2px solid var(--amber); border-radius: 2px; font-family: 'Source Serif 4', serif; font-size: 1rem; color: var(--ink); background: var(--parchment); outline: none; transition: border-color 0.2s; }
+.field input:focus { border-color: var(--terracotta); border-bottom-color: var(--terracotta); }
+.begin-btn { width: 100%; padding: 15px; background: var(--brown); color: var(--gold); border: none; border-radius: 2px; font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; cursor: pointer; letter-spacing: 1px; margin-top: 8px; transition: background 0.2s, transform 0.1s; }
+.begin-btn:hover { background: var(--terracotta); transform: translateY(-1px); }
+
+/* TEST PAGE */
+#test-page { display: none; }
+.test-header { background: var(--brown); color: white; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 20px rgba(0,0,0,0.25); }
+.test-header-inner { max-width: 900px; margin: 0 auto; padding: 13px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.hdr-title { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--gold); font-weight: 700; }
+.hdr-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+.hdr-mid { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: rgba(255,255,255,0.55); }
+.hdr-mid span { color: var(--gold); font-weight: 700; }
+.submit-btn { padding: 9px 20px; background: var(--terracotta); color: white; border: none; border-radius: 2px; font-family: 'Playfair Display', serif; font-size: 0.88rem; font-weight: 700; cursor: pointer; letter-spacing: 0.5px; transition: background 0.2s; flex-shrink: 0; }
+.submit-btn:hover { background: #8b3214; }
+.submit-btn:disabled { background: #9e7a5a; cursor: not-allowed; }
+
+/* BODY */
+.test-body { max-width: 900px; margin: 0 auto; padding: 28px 18px 80px; }
+.test-intro { background: white; border-left: 4px solid var(--amber); border-radius: 0 4px 4px 0; padding: 16px 20px; margin-bottom: 28px; font-size: 0.86rem; color: var(--brown); line-height: 1.6; }
+.test-intro strong { color: var(--terracotta); }
+
+/* Question item */
+.q-item { background: white; border-radius: 3px; padding: 22px 22px 18px; margin-bottom: 14px; border: 1px solid var(--line); box-shadow: 0 1px 4px rgba(0,0,0,0.04); transition: box-shadow 0.2s; }
+.q-item:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.07); }
+.q-item.state-correct { border-color: var(--correct); background: var(--correct-bg); }
+.q-item.state-wrong { border-color: var(--wrong); background: var(--wrong-bg); }
+.q-item.state-unanswered { border-color: var(--unanswered); background: var(--unanswered-bg); }
+.q-header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+.q-num { width: 26px; height: 26px; background: var(--brown); color: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 700; flex-shrink: 0; margin-top: 3px; }
+.q-item.state-correct .q-num { background: var(--correct); color: white; }
+.q-item.state-wrong .q-num { background: var(--wrong); color: white; }
+.q-item.state-unanswered .q-num { background: var(--unanswered); color: white; }
+.q-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; flex-shrink: 0; margin-top: 4px; }
+.tw { background: #fdecd8; color: #7a3800; }
+.te { background: #dce8f5; color: #1a3d6b; }
+.th { background: #e6f2e8; color: #1a4a1e; }
+.ts { background: #f0e6f5; color: #4a1a6b; }
+.tp { background: #fff0dc; color: #6b3a00; }
+.q-text { font-size: 0.96rem; font-weight: 600; color: var(--ink); line-height: 1.5; flex: 1; }
+.scenario { background: #fdf6e8; border-left: 3px solid var(--amber); padding: 10px 14px; margin: 8px 0 12px; font-size: 0.83rem; color: var(--brown); font-style: italic; line-height: 1.6; border-radius: 0 3px 3px 0; }
+.pic-wrap { background: #f8f3ec; border: 1px dashed #c9a96e; border-radius: 3px; padding: 14px; margin: 8px 0 12px; text-align: center; }
+.pic-wrap svg { max-width: 100%; height: auto; }
+.pic-cap { font-size: 0.72rem; color: #8b6e4a; font-style: italic; margin-top: 6px; }
+
+/* Options */
+.options { display: flex; flex-direction: column; gap: 7px; margin-top: 12px; }
+.opt-lbl { display: flex; align-items: flex-start; gap: 10px; padding: 9px 13px; border: 1px solid rgba(74,44,10,0.15); border-radius: 3px; cursor: pointer; transition: all 0.15s; background: var(--parchment); font-size: 0.86rem; color: var(--ink); line-height: 1.45; user-select: none; }
+.opt-lbl:hover { border-color: var(--amber); background: #fdf4e0; }
+.opt-lbl input[type="radio"] { display: none; }
+.opt-bubble { width: 18px; height: 18px; border: 2px solid rgba(74,44,10,0.3); border-radius: 50%; flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; font-size: 0.6rem; }
+.opt-lbl:has(input:checked) { border-color: var(--brown); background: #fef0d6; }
+.opt-lbl:has(input:checked) .opt-bubble { background: var(--brown); border-color: var(--brown); }
+.opt-lbl:has(input:checked) .opt-bubble::after { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; display: block; }
+
+/* Results */
+.opt-lbl.show-correct { border-color: var(--correct) !important; background: var(--correct-bg) !important; color: var(--correct); font-weight: 600; }
+.opt-lbl.show-correct .opt-bubble { background: var(--correct) !important; border-color: var(--correct) !important; color: white; font-size: 0.7rem; font-weight: 700; }
+.opt-lbl.show-correct .opt-bubble::after { content: none; }
+.opt-lbl.show-correct .opt-bubble::before { content: '✓'; color: white; }
+.opt-lbl.show-wrong { border-color: var(--wrong) !important; background: var(--wrong-bg) !important; color: var(--wrong); }
+.opt-lbl.show-wrong .opt-bubble { background: var(--wrong) !important; border-color: var(--wrong) !important; color: white; font-size: 0.65rem; font-weight: 700; }
+.opt-lbl.show-wrong .opt-bubble::after { content: none; }
+.opt-lbl.show-wrong .opt-bubble::before { content: '✕'; color: white; }
+
+.explain { display: none; margin-top: 12px; padding: 10px 14px; border-radius: 3px; font-size: 0.82rem; line-height: 1.55; border-left: 3px solid; }
+.explain.show { display: block; }
+.explain.ok { background: var(--correct-bg); color: #0f4a26; border-color: var(--correct); }
+.explain.nope { background: var(--wrong-bg); color: #7a0f0f; border-color: var(--wrong); }
+.explain.skip { background: var(--unanswered-bg); color: #6b3a00; border-color: var(--unanswered); }
+
+/* RESULTS SCREEN */
+#results-screen { display: none; }
+.results-banner { background: linear-gradient(135deg, var(--brown), #2a1508); color: white; padding: 52px 24px 60px; text-align: center; position: relative; overflow: hidden; }
+.results-banner::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--terracotta), var(--gold), var(--terracotta)); }
+.results-banner h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem,4vw,2rem); margin-bottom: 6px; }
+.res-stud { color: var(--gold); font-size: 0.95rem; margin-bottom: 24px; }
+.score-ring { width: 120px; height: 120px; border-radius: 50%; border: 4px solid rgba(232,184,75,0.35); background: rgba(255,255,255,0.07); display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 18px; }
+.score-ring .big { font-size: 2.4rem; font-weight: 800; color: var(--gold); line-height: 1; }
+.score-ring .sm { font-size: 0.7rem; color: rgba(255,255,255,0.5); font-family: 'JetBrains Mono', monospace; }
+.grade-badge { display: inline-block; padding: 6px 22px; border-radius: 2px; font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; color: white; }
+.results-body { max-width: 900px; margin: 0 auto; padding: 28px 18px 80px; }
+.stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 24px; }
+.stat-box { background: white; border-radius: 3px; padding: 18px 12px; text-align: center; border: 1px solid var(--line); }
+.stat-box .n { font-size: 1.8rem; font-weight: 800; line-height: 1; margin-bottom: 4px; }
+.stat-box .l { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase; color: #9b7a5a; }
+.stat-box.c .n { color: var(--correct); } .stat-box.w .n { color: var(--wrong); } .stat-box.p .n { color: var(--terracotta); }
+.rec-section { background: white; border-radius: 3px; padding: 22px; border: 1px solid var(--line); margin-bottom: 24px; }
+.rec-section h3 { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--brown); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.rec-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+.rec-table th { background: var(--brown); color: var(--gold); padding: 8px 10px; text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; }
+.rec-table td { padding: 8px 10px; border-bottom: 1px solid #f0e8df; color: var(--ink); font-weight: 500; }
+.rec-table tr:last-child td { border-bottom: none; }
+.rec-table tr:nth-child(even) td { background: #fdf9f4; }
+.gp { display: inline-block; padding: 2px 8px; border-radius: 2px; font-size: 0.7rem; font-weight: 700; color: white; }
+.retry-btn { display: block; width: 100%; padding: 14px; background: var(--brown); color: var(--gold); border: none; border-radius: 2px; font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; letter-spacing: 1px; margin-top: 20px; transition: background 0.2s; }
+.retry-btn:hover { background: var(--terracotta); }
+@media(max-width:600px){
+  .cover-card{padding:32px 22px;}
+  .test-header-inner{padding:10px 14px; gap:8px;}
+  .hdr-title{font-size:0.82rem;}
+  .hdr-sub{font-size:0.62rem;}
+  .hdr-mid{font-size:0.7rem;}
+  .submit-btn{padding:8px 14px; font-size:0.8rem;}
+  .test-body{padding:18px 12px 60px;}
+  .q-item{padding:16px 14px 12px;}
+  .q-num{width:22px;height:22px;font-size:0.62rem;margin-top:3px;}
+  .q-text{font-size:0.88rem;}
+  .opt-lbl{font-size:0.82rem;padding:8px 11px;}
+  .stats-row{gap:7px;}
+  .stat-box .n{font-size:1.4rem;}
+  .stat-box{padding:14px 8px;}
+  .results-body{padding:20px 12px 60px;}
+  .rec-section{padding:16px 12px;}
+  .rec-table{font-size:0.72rem;}
+  .rec-table th,.rec-table td{padding:7px 8px;}
+  .results-banner{padding:36px 16px 44px;}
+  .score-ring{width:100px;height:100px;}
+  .score-ring .big{font-size:2rem;}
+  .q-header{gap:8px;}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div id="cover">
+  <div class="cover-card">
+    <div class="cover-stamp">📋 Practice Test · Grade 6</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:#8b6e4a;margin-bottom:6px;letter-spacing:0.5px;">Aga Khan School, Mirpur Sakro</div>
+    <h1>The Changing Earth<br>&amp; <em>Human Activities</em></h1>
+    <div class="cover-meta">Social Studies · Geography · 30 MCQs</div>
+    <div class="cover-divider"></div>
+    <div class="field"><label>Full Name</label><input type="text" id="sname" placeholder="e.g. Fatima Malik" /></div>
+    <div class="field"><label>Class / Section</label><input type="text" id="sclass" placeholder="e.g. Grade 6 - A" /></div>
+    <button class="begin-btn" onclick="beginTest()">Begin Test →</button>
+  </div>
+</div>
+
+<!-- TEST PAGE -->
+<div id="test-page">
+  <div class="test-header">
+    <div class="test-header-inner">
+      <div>
+        <div class="hdr-title">The Changing Earth — Practice Test</div>
+        <div class="hdr-sub">Aga Khan School, Mirpur Sakro &nbsp;·&nbsp; <span id="hdr-student"></span></div>
+      </div>
+      <div class="hdr-mid"><span id="ans-count">0</span> / 30 answered</div>
+      <button class="submit-btn" id="submit-btn" onclick="submitTest()">Submit Test</button>
+    </div>
+  </div>
+  <div class="test-body">
+    <div class="test-intro">
+      📝 Read each question carefully and select <strong>one answer</strong>. All 30 questions are shown below. When finished, click <strong>Submit Test</strong> to see your results and explanations.
+    </div>
+    <div id="qcontainer"></div>
+    <div style="text-align:center;margin-top:28px;">
+      <button class="submit-btn" style="padding:13px 44px;font-size:0.95rem;" onclick="submitTest()">Submit Test &amp; See Results</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS — placed before test body so scrolling to top shows score -->
+<div id="results-screen">
+  <div class="results-banner">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:rgba(255,255,255,0.45);margin-bottom:10px;letter-spacing:1px;">Aga Khan School, Mirpur Sakro</div>
+    <div id="trophy" style="font-size:3.2rem;margin-bottom:10px;">🏆</div>
+    <h2 id="res-heading">Well Done!</h2>
+    <div class="res-stud" id="res-student"></div>
+    <div class="score-ring">
+      <div class="big" id="res-score">0</div>
+      <div class="sm">out of 30</div>
+    </div>
+    <div class="grade-badge" id="grade-badge"></div>
+  </div>
+  <div class="results-body">
+    <div class="stats-row">
+      <div class="stat-box c"><div class="n" id="s-correct">0</div><div class="l">Correct</div></div>
+      <div class="stat-box w"><div class="n" id="s-wrong">0</div><div class="l">Wrong</div></div>
+      <div class="stat-box p"><div class="n" id="s-pct">0%</div><div class="l">Score</div></div>
+    </div>
+    <div class="rec-section">
+      <h3>📋 Class Score Record</h3>
+      <div style="overflow-x:auto;">
+        <table class="rec-table"><thead><tr><th>#</th><th>Name</th><th>Class</th><th>Score</th><th>%</th><th>Grade</th><th>Time</th></tr></thead><tbody id="rec-body"></tbody></table>
+      </div>
+    </div>
+    <p style="font-family:'Playfair Display',serif;font-size:0.9rem;color:var(--brown);margin-bottom:8px;font-weight:700;">📝 Scroll down to review your highlighted answers and explanations.</p>
+    <button class="retry-btn" onclick="retryTest()">↺ Try Again</button>
+  </div>
+</div>
+
+<script>
+const QS = [
+  {type:"Weathering",tc:"tw",q:"What is weathering?",opts:["The movement of soil from one place to another","The breaking down of rocks into smaller pieces by natural forces","The planting of trees to prevent erosion","The flooding of rivers after heavy rain"],ans:1,explain:"Weathering is the process of breaking down rocks in place — the material does not move."},
+  {type:"Pictorial",tc:"tp",q:"Look at the diagram. Water enters a crack in a rock, freezes at night, and expands — breaking the rock apart. What type of weathering is this?",
+  pic:`<svg viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg" width="260"><rect width="280" height="160" fill="#f8f4ef" rx="8"/><ellipse cx="140" cy="110" rx="80" ry="45" fill="#9e8874"/><ellipse cx="140" cy="105" rx="75" ry="40" fill="#b5a090"/><path d="M130,65 L135,85 L128,100 L138,115" stroke="#5c3317" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="132" cy="62" rx="5" ry="7" fill="#4a90d9" opacity="0.8"/><ellipse cx="145" cy="55" rx="4" ry="6" fill="#4a90d9" opacity="0.6"/><text x="155" y="88" font-size="16">❄️</text><circle cx="230" cy="30" r="14" fill="#f5c518"/><line x1="230" y1="10" x2="230" y2="5" stroke="#f5c518" stroke-width="2"/><line x1="230" y1="50" x2="230" y2="55" stroke="#f5c518" stroke-width="2"/><line x1="210" y1="30" x2="205" y2="30" stroke="#f5c518" stroke-width="2"/><line x1="250" y1="30" x2="255" y2="30" stroke="#f5c518" stroke-width="2"/><text x="42" y="42" font-size="24">🌙</text><text x="60" y="152" font-size="9" fill="#5c3317" font-family="sans-serif">Day: water enters → Night: freezes → expands → rock breaks</text></svg>`,
+  picCap:"Water enters rock crack → freezes → expands → rock breaks apart",
+  opts:["Chemical weathering","Biological weathering","Physical / Freeze-thaw weathering","Wind erosion"],ans:2,explain:"This is freeze-thaw weathering — a type of physical weathering. Water expands when it freezes, cracking the rock apart."},
+  {type:"Scenario",tc:"ts",q:"Acid rain falls on an old limestone mosque. Over many years, the stone surface slowly dissolves. What type of weathering is happening?",scenario:"A 200-year-old mosque made of limestone is near a factory. Smoke from the factory mixes with rainwater forming acid. The stone walls are slowly dissolving.",opts:["Physical weathering","Biological weathering","Chemical weathering","Freeze-thaw weathering"],ans:2,explain:"Acid rain reacts chemically with limestone, changing its composition. This is chemical weathering."},
+  {type:"Pictorial",tc:"tp",q:"What process does this diagram show?",
+  pic:`<svg viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg" width="260"><rect width="280" height="160" fill="#f0f7f0" rx="8"/><rect x="30" y="100" width="220" height="50" fill="#9e8874" rx="3"/><rect x="30" y="95" width="220" height="12" fill="#b5a090" rx="2"/><rect x="125" y="50" width="10" height="50" fill="#5c3317"/><ellipse cx="130" cy="45" rx="35" ry="28" fill="#4a7c3f"/><path d="M130,100 Q110,115 95,130" stroke="#5c3317" stroke-width="3" fill="none"/><path d="M130,100 Q150,118 165,135" stroke="#5c3317" stroke-width="3" fill="none"/><path d="M130,100 Q130,120 130,140" stroke="#5c3317" stroke-width="2.5" fill="none"/><text x="60" y="155" font-size="9" fill="#3d2b1f" font-family="sans-serif">Plant roots grow into rock cracks, widening them</text></svg>`,
+  picCap:"Tree roots growing deep into rock, widening cracks over time",
+  opts:["Physical weathering","Chemical weathering","Biological weathering","Water erosion"],ans:2,explain:"Living things (plants) causing rock breakdown = biological weathering. Tree roots push into cracks and widen them."},
+  {type:"Weathering",tc:"tw",q:"What is the KEY difference between physical and chemical weathering?",opts:["Physical weathering only happens in cold places","In physical weathering the rock's material stays the same; in chemical weathering it changes","Chemical weathering is always faster than physical weathering","Physical weathering is caused only by plants"],ans:1,explain:"Physical = rock breaks into smaller pieces (same material). Chemical = rock's composition actually changes into something different."},
+  {type:"Scenario",tc:"ts",q:"In the Thar Desert, rocks near the surface are crumbling. Scientists say rocks expand in the hot day and contract at night. What type of weathering is this?",scenario:"Thar Desert, Sindh — daytime 45°C, night 15°C. Rocks on the surface show deep cracking and crumbling.",opts:["Chemical weathering","Biological weathering","Physical weathering due to temperature change","Erosion by wind"],ans:2,explain:"Repeated expansion (heat) and contraction (cold) causes physical weathering — the rock material stays the same, it just cracks apart."},
+  {type:"Erosion",tc:"te",q:"What is erosion?",opts:["The breaking down of rocks by chemicals","The process of moving soil and rock from one place to another by wind, water or ice","The growing of plants on rocky land","The formation of mountains over time"],ans:1,explain:"Erosion = movement of broken material. Weathering BREAKS, erosion MOVES. That's the key difference."},
+  {type:"Pictorial",tc:"tp",q:"What is happening in this diagram?",
+  pic:`<svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg" width="280"><rect width="300" height="160" fill="#e8f4fd" rx="8"/><ellipse cx="60" cy="100" rx="55" ry="40" fill="#8fbb7a"/><ellipse cx="240" cy="110" rx="60" ry="35" fill="#c9a96e"/><defs><marker id="a1" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1a5276"/></marker></defs><path d="M60,105 Q130,95 180,108 Q220,118 260,112" stroke="#4a90d9" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M60,105 Q130,95 180,108 Q220,118 260,112" stroke="#6fb3e0" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="100" cy="101" r="3" fill="#8B4513" opacity="0.7"/><circle cx="140" cy="98" r="2.5" fill="#8B4513" opacity="0.7"/><circle cx="180" cy="104" r="3" fill="#8B4513" opacity="0.7"/><circle cx="220" cy="112" r="2.5" fill="#8B4513" opacity="0.6"/><path d="M80,138 L200,138" stroke="#1a5276" stroke-width="1.5" marker-end="url(#a1)"/><text x="88" y="153" font-size="10" fill="#1a5276" font-family="sans-serif">soil carried downstream →</text></svg>`,
+  picCap:"A river carrying brown soil particles downstream",
+  opts:["Wind erosion","Chemical weathering","Water erosion","Biological weathering"],ans:2,explain:"Water (river) is carrying soil and rock particles from one place to another — this is water erosion."},
+  {type:"Scenario",tc:"ts",q:"A farmer in Punjab notices that every year after monsoon rains, the top layer of soil disappears and crops grow weaker. What is most likely causing this?",scenario:"Heavy monsoon rains fall for weeks. The farmer's flat fields have no trees or grass borders. After the rain, the topsoil has visibly thinned.",opts:["Wind erosion","Water erosion removing topsoil","Biological weathering","Chemical weathering from acid rain"],ans:1,explain:"Rain water running over flat, unprotected land carries the topsoil away — this is water erosion."},
+  {type:"Erosion",tc:"te",q:"Wind erosion is most common in which type of environment?",opts:["Dense forests","Mountain peaks with snow","Dry, bare land with little vegetation","Deep oceans"],ans:2,explain:"Dry, bare land has no roots or vegetation to hold the soil. Wind can easily pick up and carry loose sand and soil."},
+  {type:"Pictorial",tc:"tp",q:"What landform is being created in this diagram?",
+  pic:`<svg viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg" width="260"><rect width="280" height="160" fill="#fdf5e6" rx="8"/><rect width="280" height="80" fill="#c8dde8" rx="8"/><defs><marker id="wa" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7fb3d3"/></marker></defs><path d="M10,40 L55,40" stroke="#7fb3d3" stroke-width="2" marker-end="url(#wa)"/><path d="M10,55 L55,55" stroke="#7fb3d3" stroke-width="2" marker-end="url(#wa)"/><path d="M10,70 L55,70" stroke="#7fb3d3" stroke-width="2" marker-end="url(#wa)"/><text x="12" y="32" font-size="10" fill="#1a5276" font-family="sans-serif" font-weight="bold">Wind →</text><path d="M60,80 Q140,30 220,80 L280,80 L280,160 L0,160 L0,80 Z" fill="#c9a96e"/><path d="M60,80 Q140,35 220,80" stroke="#b8904a" stroke-width="2" fill="none"/><text x="100" y="125" font-size="11" fill="#5c3317" font-family="sans-serif" font-weight="bold">Sand formation</text></svg>`,
+  picCap:"Wind blowing sand particles that pile up into a curved mound",
+  opts:["A river delta","A sand dune formed by wind","A mountain formed by volcanoes","A floodplain"],ans:1,explain:"Wind carries sand and deposits it in piles — forming sand dunes. This is wind erosion acting as a CONSTRUCTIVE force."},
+  {type:"Erosion",tc:"te",q:"Which of the following is an example of water acting as a CONSTRUCTIVE force?",opts:["A flood destroying a village","A river cutting into a riverbank causing a landslide","The Indus River depositing silt and creating fertile farmland","Heavy rain washing away topsoil from a farm"],ans:2,explain:"When water deposits material (like silt) and creates new fertile land, it is constructive. The Indus River delta is a great example."},
+  {type:"Scenario",tc:"ts",q:"After a big flood, a village near the Indus River notices their fields are covered in thick dark soil. Their harvest is excellent. What caused this?",scenario:"The Indus River flooded its banks. When water retreated, a dark layer of fine soil covered the farmers' land. The harvest was the best in years.",opts:["Wind erosion","The river depositing nutrient-rich silt — a constructive effect of water","Chemical weathering of local rocks","Biological weathering by plants"],ans:1,explain:"Rivers carry and deposit silt when they slow down or flood. This builds up fertile soil — a constructive role of water."},
+  {type:"Human Impact",tc:"th",q:"Which human activity is the BIGGEST cause of increased erosion?",opts:["Building parks and gardens","Deforestation — cutting down trees","Planting crops in rows","Building stone walls"],ans:1,explain:"Trees hold soil with their roots. When trees are removed, soil is exposed and easily eroded by wind and rain."},
+  {type:"Human Impact",tc:"th",q:"A city keeps expanding with more roads and concrete. What happens to rainwater in this city?",opts:["Rainwater soaks into the ground more easily","Rainwater evaporates faster due to heat","Rainwater cannot soak into concrete — it flows off causing floods and erosion","Rainwater becomes cleaner passing through concrete"],ans:2,explain:"Concrete is impermeable — water cannot pass through it. Instead, it runs off rapidly, causing floods and carrying soil away."},
+  {type:"Scenario",tc:"ts",q:"A village in Sindh had green fields 20 years ago. Trees were cut for firewood. Now the land is brown, dry, and dust storms are common. What has happened?",scenario:"1990: green fields, trees, healthy crops. 2020: bare land, dust storms, no crops. Villagers say 'the land has died'.",opts:["Chemical weathering dissolved all the rocks","Deforestation led to erosion and desertification","A volcanic eruption destroyed the soil","Wind brought sand from another country"],ans:1,explain:"Removing trees exposes soil to wind erosion. Over time, land loses its nutrients and becomes desert-like — this is desertification."},
+  {type:"Human Impact",tc:"th",q:"What is desertification?",opts:["The process of turning desert into farmland","When land that was once productive becomes dry and desert-like due to erosion and human activity","A type of sand dune formation","Chemical weathering in desert areas"],ans:1,explain:"Desertification happens when overgrazing, deforestation, and erosion damage land so much it can no longer support plants or crops."},
+  {type:"Human Impact",tc:"th",q:"How does overgrazing cause erosion?",opts:["Animals dig deep channels that fill with water","Animals eat all vegetation, leaving bare soil exposed to wind and water","Animals add nutrients to soil, making it heavy","Overgrazing has no effect on erosion"],ans:1,explain:"When animals eat all the plants, roots are gone. Nothing holds the soil. Wind and rain carry it away easily."},
+  {type:"Pictorial",tc:"tp",q:"This diagram shows the same hillside before and after. What process has occurred?",
+  pic:`<svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg" width="280"><rect width="300" height="160" fill="#f5f5f5" rx="8"/><text x="35" y="18" font-size="10" fill="#2d8a4e" font-weight="bold" font-family="sans-serif">BEFORE</text><path d="M10,140 Q75,60 140,140 Z" fill="#7ab86a"/><rect x="52" y="85" width="6" height="25" fill="#5c3317"/><ellipse cx="55" cy="80" rx="12" ry="10" fill="#4a7c3f"/><rect x="78" y="95" width="5" height="20" fill="#5c3317"/><ellipse cx="80" cy="90" rx="10" ry="9" fill="#4a7c3f"/><rect x="100" y="100" width="5" height="18" fill="#5c3317"/><ellipse cx="102" cy="95" rx="9" ry="8" fill="#4a7c3f"/><text x="143" y="90" font-size="22" fill="#c4622d">→</text><text x="172" y="18" font-size="9" fill="#c0392b" font-weight="bold" font-family="sans-serif">AFTER (deforestation)</text><path d="M165,140 Q225,65 290,140 Z" fill="#b5a090"/><path d="M200,100 L195,130" stroke="#8b6e5a" stroke-width="2"/><path d="M220,90 L215,125" stroke="#8b6e5a" stroke-width="2"/><path d="M240,100 L238,130" stroke="#8b6e5a" stroke-width="2"/></svg>`,
+  picCap:"Left: hillside with trees. Right: same hillside after deforestation, showing erosion gullies.",
+  opts:["Chemical weathering turning the hill green","Deforestation causing increased erosion of the hillside","Wind depositing sand on the hillside","Biological weathering by plant roots"],ans:1,explain:"After trees are removed, roots no longer hold soil. Water runs down the slope, cutting gullies and eroding the hillside."},
+  {type:"Human Impact",tc:"th",q:"What is the correct order in the cause-effect chain of human impact on land?",opts:["Erosion → deforestation → overpopulation → desertification","Overpopulation → more land needed → deforestation → soil exposed → erosion → desertification","Desertification → erosion → deforestation → overpopulation","Deforestation → overpopulation → soil formation → erosion"],ans:1,explain:"The chain starts with population growth creating demand for land, leading to deforestation, which causes erosion, and eventually desertification."},
+  {type:"Human Impact",tc:"th",q:"Which method of controlling erosion works by using tree roots to hold soil in place?",opts:["Building concrete walls","Afforestation (planting trees)","Constructing dams","Terrace farming"],ans:1,explain:"Afforestation means planting trees. Their roots bind soil particles together, preventing wind and water from carrying them away."},
+  {type:"Scenario",tc:"ts",q:"Farmers in the hills of Azad Kashmir cut steps into slopes to grow crops. This slows rainwater and prevents soil washing downhill. What technique is this?",scenario:"Looking at the hillside from far away, it looks like a giant staircase carved into the mountain, with crops growing on each 'step'.",opts:["Afforestation","Building embankments","Terrace farming","Crop rotation"],ans:2,explain:"Terrace farming — cutting steps (terraces) into slopes slows water flow and stops soil from eroding downhill."},
+  {type:"Human Impact",tc:"th",q:"How do dams help control erosion?",opts:["Dams speed up river flow, cleaning out sediment","Dams control river flow and reduce flooding, preventing soil from being washed away","Dams block wind from reaching farmland","Dams add nutrients to the soil"],ans:1,explain:"Dams regulate water flow. By preventing floods, they stop the mass movement of soil that floods cause."},
+  {type:"Human Impact",tc:"th",q:"What is sustainable land use?",opts:["Using as much land as possible to feed the growing population","Stopping all farming and construction permanently","Using land to meet today's needs without destroying it for future generations","Only using land for growing trees, not crops"],ans:2,explain:"Sustainability means balance — meeting human needs now while protecting the environment for future generations."},
+  {type:"Scenario",tc:"ts",q:"Pakistan's government launched the Billion Tree Project, planting millions of trees across the country. Which environmental problem does this directly help solve?",scenario:"Trucks carry saplings across KPK, Balochistan, and Punjab. Volunteers plant them on bare hillsides, riverbanks, and roadsides.",opts:["Chemical weathering of limestone","Erosion and deforestation — trees hold soil and restore forest cover","Freeze-thaw weathering in mountain regions","Urban flooding from too many buildings"],ans:1,explain:"Planting trees directly addresses deforestation and erosion. Roots bind soil, and trees restore lost forest cover."},
+  {type:"Weathering",tc:"tw",q:"Mosses and lichens growing on a rock surface slowly break it down by producing weak acids. What type of weathering is this?",opts:["Physical weathering","Chemical weathering","Biological weathering","Freeze-thaw weathering"],ans:2,explain:"Living organisms (mosses, lichens) breaking down rock = biological weathering. Even though they produce acids, the agent is a living thing."},
+  {type:"Erosion",tc:"te",q:"What is deposition?",opts:["When rocks break down into smaller pieces","When eroded material is dropped and settles in a new location","When wind picks up sand from the desert","When acid rain dissolves limestone"],ans:1,explain:"Deposition is the final stage of erosion — eroded material travels and then settles somewhere new. Example: silt at river mouths forming deltas."},
+  {type:"Pictorial",tc:"tp",q:"What is the landform shown in this diagram?",
+  pic:`<svg viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg" width="260"><rect width="280" height="160" fill="#daeaf7" rx="8"/><rect x="0" y="100" width="280" height="60" fill="#4a90d9"/><rect x="0" y="95" width="280" height="12" fill="#6fb3e0"/><polygon points="100,100 180,100 140,50" fill="#c9a96e"/><ellipse cx="115" cy="100" rx="20" ry="8" fill="#b8904a" opacity="0.7"/><ellipse cx="155" cy="100" rx="18" ry="7" fill="#b8904a" opacity="0.7"/><ellipse cx="135" cy="105" rx="25" ry="9" fill="#a07840" opacity="0.6"/><path d="M130,50 L115,100" stroke="#4a90d9" stroke-width="4"/><path d="M130,50 L140,100" stroke="#4a90d9" stroke-width="4"/><path d="M130,50 L160,100" stroke="#4a90d9" stroke-width="3"/><text x="90" y="44" font-size="10" fill="#1a5276" font-family="sans-serif">River ↓</text><text x="105" y="148" font-size="10" fill="white" font-family="sans-serif" font-weight="bold">Sea / Ocean</text><text x="120" y="80" font-size="11" fill="#5c3317" font-family="sans-serif" font-weight="bold">?</text></svg>`,
+  picCap:"A river reaches the sea and splits into channels, depositing material",
+  opts:["A sand dune","An alluvial fan","A river delta formed by deposition","A glacier"],ans:2,explain:"When a river reaches the sea, it slows and drops its sediment, building a triangular landform called a delta. This is deposition."},
+  {type:"Scenario",tc:"ts",q:"A geographer compares a satellite map of Sindh from 1970 with 2020. Green areas near the Thar Desert have shrunk and sandy areas have grown. What does this show?",scenario:"1970: large green zones with farms near desert edge. 2020: sandy bare land has replaced green zones. The desert has 'moved'.",opts:["The Thar Desert is getting more rainfall","Desertification — human activities and erosion are causing green land to turn into desert","Volcanic activity is creating new sand","Chemical weathering is dissolving limestone"],ans:1,explain:"Shrinking green zones and expanding desert = desertification — caused by deforestation, overgrazing, and erosion over decades."},
+  {type:"Weathering",tc:"tw",q:"Which statement BEST explains why hot, humid climates experience more chemical weathering?",opts:["Heat causes rocks to physically crack and split","Moisture and warmth speed up chemical reactions between water, CO₂, and rock minerals","Humidity causes biological organisms to die, leaving rocks unprotected","Hot climates have more wind, which causes more weathering"],ans:1,explain:"Chemical reactions happen faster in heat and moisture. CO₂ dissolves in rainwater to form carbonic acid, attacking rocks faster in warm wet conditions."}
+];
+
+let sName='', sClass='', submitted=false;
+let records=[];
+try{records=JSON.parse(localStorage.getItem('earthRec3')||'[]');}catch(e){}
+
+function beginTest(){
+  const n=document.getElementById('sname').value.trim();
+  const c=document.getElementById('sclass').value.trim();
+  if(!n||!c){alert('Please enter your name and class!');return;}
+  sName=n; sClass=c; submitted=false;
+  document.getElementById('hdr-student').textContent=`${n} · ${c}`;
+  document.getElementById('cover').style.display='none';
+  document.getElementById('test-page').style.display='block';
+  buildAll();
+  window.scrollTo(0,0);
+}
+
+function buildAll(){
+  const container=document.getElementById('qcontainer');
+  container.innerHTML='';
+  const L=['A','B','C','D'];
+  QS.forEach((q,i)=>{
+    const div=document.createElement('div');
+    div.className='q-item'; div.id=`qi-${i}`;
+    const pic=q.pic?`<div class="pic-wrap">${q.pic}<div class="pic-cap">${q.picCap}</div></div>`:'';
+    const sc=q.scenario?`<div class="scenario">📍 ${q.scenario}</div>`:'';
+    const opts=q.opts.map((o,oi)=>`<label class="opt-lbl" id="ol-${i}-${oi}"><input type="radio" name="q${i}" value="${oi}" onchange="updateCount()"><span class="opt-bubble" id="ob-${i}-${oi}"></span><span>${L[oi]}. ${o}</span></label>`).join('');
+    div.innerHTML=`<div class="q-header"><div class="q-num">${i+1}</div><div class="q-text">${q.q}</div></div>${sc}${pic}<div class="options">${opts}</div><div class="explain" id="exp-${i}"></div>`;
+    container.appendChild(div);
+  });
+}
+
+function updateCount(){
+  let n=0;
+  QS.forEach((_,i)=>{if(document.querySelector(`input[name="q${i}"]:checked`))n++;});
+  document.getElementById('ans-count').textContent=n;
+}
+
+function submitTest(){
+  if(submitted)return;
+  let ua=0;
+  QS.forEach((_,i)=>{if(!document.querySelector(`input[name="q${i}"]:checked`))ua++;});
+  if(ua>0&&!confirm(`You have ${ua} unanswered question(s). Submit anyway?`))return;
+  submitted=true;
+  document.getElementById('submit-btn').disabled=true;
+  const L=['A','B','C','D'];
+  let score=0;
+  QS.forEach((q,i)=>{
+    const sel=document.querySelector(`input[name="q${i}"]:checked`);
+    const item=document.getElementById(`qi-${i}`);
+    const exp=document.getElementById(`exp-${i}`);
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(r=>r.disabled=true);
+    if(!sel){
+      item.classList.add('state-unanswered');
+      document.getElementById(`ol-${i}-${q.ans}`).classList.add('show-correct');
+      exp.className='explain show skip';
+      exp.innerHTML=`⚠️ Not answered. Correct: <strong>${L[q.ans]}</strong>. ${q.explain}`;
+    } else {
+      const ch=parseInt(sel.value);
+      if(ch===q.ans){
+        score++;
+        item.classList.add('state-correct');
+        document.getElementById(`ol-${i}-${ch}`).classList.add('show-correct');
+        exp.className='explain show ok';
+        exp.innerHTML=`✅ Correct! ${q.explain}`;
+      } else {
+        item.classList.add('state-wrong');
+        document.getElementById(`ol-${i}-${ch}`).classList.add('show-wrong');
+        document.getElementById(`ol-${i}-${q.ans}`).classList.add('show-correct');
+        exp.className='explain show nope';
+        exp.innerHTML=`❌ Incorrect. Correct answer: <strong>${L[q.ans]}</strong>. ${q.explain}`;
+      }
+    }
+  });
+  showResults(score);
+}
+
+function showResults(score){
+  const pct=Math.round((score/QS.length)*100);
+  const {grade,color,emoji}=getGrade(pct);
+  // Move results-screen to top of body so it appears above the test questions
+  const rs=document.getElementById('results-screen');
+  document.body.insertBefore(rs, document.body.firstChild);
+  rs.style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('res-score').textContent=score;
+  document.getElementById('res-student').textContent=`${sName} · ${sClass}`;
+  document.getElementById('res-heading').textContent=score>=24?'Excellent Work!':score>=18?'Good Job!':'Keep Practising!';
+  document.getElementById('trophy').textContent=emoji;
+  document.getElementById('s-correct').textContent=score;
+  document.getElementById('s-wrong').textContent=QS.length-score;
+  document.getElementById('s-pct').textContent=pct+'%';
+  const gb=document.getElementById('grade-badge');
+  gb.textContent=`Grade: ${grade}`; gb.style.background=color; gb.style.color='white';
+  const now=new Date();
+  const rec={name:sName,cls:sClass,score,pct,grade,time:now.toLocaleDateString()+' '+now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})};
+  records.push(rec);
+  try{localStorage.setItem('earthRec3',JSON.stringify(records));}catch(e){}
+  document.getElementById('rec-body').innerHTML=records.map((r,i)=>`<tr><td>${i+1}</td><td><strong>${r.name}</strong></td><td>${r.cls}</td><td><strong>${r.score}/30</strong></td><td>${r.pct}%</td><td><span class="gp" style="background:${getGrade(r.pct).color}">${r.grade}</span></td><td>${r.time}</td></tr>`).join('');
+}
+
+function getGrade(p){
+  if(p>=90)return{grade:'A+',color:'#1a6b3a',emoji:'🏆'};
+  if(p>=80)return{grade:'A',color:'#27ae60',emoji:'🌟'};
+  if(p>=70)return{grade:'B',color:'#2574a9',emoji:'👍'};
+  if(p>=60)return{grade:'C',color:'#d4852a',emoji:'📚'};
+  if(p>=50)return{grade:'D',color:'#c0392b',emoji:'💪'};
+  return{grade:'F',color:'#8b0000',emoji:'📖'};
+}
+
+function retryTest(){
+  submitted=false;
+  document.getElementById('results-screen').style.display='none';
+  document.getElementById('test-page').style.display='none';
+  document.getElementById('cover').style.display='flex';
+  document.getElementById('sname').value='';
+  document.getElementById('sclass').value='';
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
